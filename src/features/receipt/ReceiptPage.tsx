@@ -24,7 +24,8 @@ import { receiptLines } from '../../lib/receipt'
  *
  * The green "purchase done" banner sits at the very top and, like the action
  * buttons, is screen-only: the print rules keep the paper copy to the receipt
- * itself.
+ * itself. The review-zone instruction lives inside the receipt, right below the
+ * QR, so it travels with the code on screen and on paper.
  */
 export function ReceiptPage() {
   const { state } = useAppStore()
@@ -136,6 +137,9 @@ export function ReceiptPage() {
           <QRCodeSVG value={order.id} size={140} />
           <p className="text-center text-xs text-subtle">
             Mostrá este código para validar tu compra.
+          </p>
+          <p className="rounded-card bg-surface-mint px-4 py-3 text-center text-sm font-bold text-success-ink">
+            DIRÍJASE A LA ZONA DE REVISIÓN PARA EL CHEQUEO DE LA COMPRA
           </p>
         </div>
       </article>

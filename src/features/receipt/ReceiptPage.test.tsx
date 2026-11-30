@@ -72,6 +72,17 @@ describe('ReceiptPage', () => {
     )
   })
 
+  it('shows the review-zone instruction next to the receipt QR', async () => {
+    seed()
+
+    renderApp([`/receipt/${ORDER.id}`])
+
+    expect(await screen.findByTestId('receipt-qr')).toBeInTheDocument()
+    expect(
+      screen.getByText('DIRÍJASE A LA ZONA DE REVISIÓN PARA EL CHEQUEO DE LA COMPRA'),
+    ).toBeInTheDocument()
+  })
+
   it('shows an explicit Spanish state for an unknown order id', async () => {
     seed()
 
